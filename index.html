@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОБГОН — автосалон</title>
-<meta name="claude:search" content="Сайт автосалона «Обгон» в строгом премиальном стиле: тёмный шоурум с прорисованным автомобилем под прожектором, светлый каталог с боковыми фильтрами. Можно подобрать машину по кузову, цене, году и коробке, открыть карточку и сменить цвет кузова, рассчитать кредит и записаться на тест-драйв. Похоже на сайт официального дилерского центра.">
+<meta name="claude:search" content="Сайт автосалона «Обгон» в строгом премиальном стиле: тёмный шоурум с прорисованным автомобилем под прожектором, светлый каталог с боковыми фильтрами. Можно подобрать машину по кузову, цене, году и коробке, открыть карточку и сменить цвет кузова, рассчитать кредит и записаться на тест-драйв. Если загружены фото машин, в карточке открывается галерея, а на главной может стоять 3D-модель автомобиля, которую можно вращать. Похоже на сайт официального дилерского центра.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -153,6 +153,22 @@ dialog::backdrop{background:#0c0d10b3;backdrop-filter:blur(4px)}
 .sw button{width:36px;height:36px;border-radius:50%;border:1px solid #0003;cursor:pointer;padding:0;box-shadow:inset 0 -8px 12px #0003,inset 0 6px 10px #fff5}
 .sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf);cursor:pointer;font-size:22px;line-height:1;z-index:2}
+.pic.ph{padding:0!important;overflow:hidden}.pic.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.gal{position:relative}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none;background:#0002}
+.gs::-webkit-scrollbar{display:none}
+.gs img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;display:block}
+.gb{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;color:#111317;cursor:pointer;font-size:22px;box-shadow:0 4px 14px #0003}
+.gb.p{left:10px}.gb.n{right:10px}
+.th{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.th button{flex:none;width:72px;height:54px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.th button[aria-current=true]{border-color:var(--acc)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.mvsw{position:absolute;left:50%;bottom:6px;translate:-50% 0;display:flex;gap:8px;z-index:2}
+.mvsw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff6;cursor:pointer;padding:0}
+.mvsw button[aria-pressed=true]{border-color:#fff}
+.hint{position:absolute;right:0;top:0;font-size:13px;color:#9aa1ab}
 @media(max-width:1000px){.cat{grid-template-columns:minmax(0,1fr)}.side{position:static;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .top,.calc .wrap,.td .wrap,.cont .wrap,.dlg{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search .btn{grid-column:1/-1}.search label:nth-child(2){border-right:0}}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr);transform:none;margin-top:8px}.hero{padding-bottom:28px!important}.facts{padding-top:36px}.search label{border-right:0;border-bottom:1px solid #e2e2de}nav .links{order:3;width:100%;gap:4px 18px}.facts{gap:12px 28px}}
@@ -325,6 +341,11 @@ function car(type,paint,opt={}){
    ${opt.floor?`<use href="#${n}a" transform="translate(0 460) scale(1 -1)" mask="url(#${n}m)"/>`:""}
    <ellipse cx="300" cy="230" rx="290" ry="14" fill="url(#${n}h)"/>${art}</svg>`;
 }
+const pic=c=>c.photos&&c.photos.length?`<div class="pic ph"><img src="${esc(c.photos[0])}" alt="${esc(c.make+" "+c.model)}" loading="lazy"></div>`:`<div class="pic">${car(c.type,c.paint)}</div>`;
+/* Фото: положите файлы в папку photos/ с именами <id>-1.jpg, <id>-2.jpg … (id — из списка ниже, например c1-1.jpg). Сайт найдёт их сам. */
+const PHOTO_DIR="photos/",PHOTO_MAX=12;
+/* 3D-витрина: положите модель в models/hero.glb — на первом экране появится 3D-автомобиль вместо рисунка. */
+const HERO_MODEL="models/hero.glb";
 const CARS=[
  {id:"c1",make:"Toyota",model:"Camry",year:2023,km:18000,hp:200,box:"Автомат",drive:"Передний",fuel:"Бензин",type:"sedan",price:3650000,paint:0},
  {id:"c2",make:"Haval",model:"Jolion",year:2024,km:0,hp:150,box:"Робот",drive:"Полный",fuel:"Бензин",type:"suv",price:2390000,paint:2},
@@ -381,7 +402,7 @@ function render(){
   $("#grid").innerHTML=list.length?list.map(c=>`<article class="card" data-id="${c.id}" tabindex="0" aria-label="${esc(c.make+" "+c.model)}">
     <span class="tag ${c.km?"":"new"}">${c.km?"С пробегом":"Новый"}</span>
     <button class="fav" data-fav="${c.id}" aria-pressed="${favs.has(c.id)}" aria-label="В избранное">${heart}</button>
-    <div class="pic">${car(c.type,c.paint)}</div>
+    ${pic(c)}
     <div class="body"><h3>${esc(c.make)} ${esc(c.model)}</h3><div class="sub">${c.year} · ${km(c.km)}</div>
     <div class="specs"><span>${c.hp}&nbsp;л.с.</span><span>${c.box}</span><span>${c.drive}</span><span>${c.fuel}</span></div>
     <div class="foot"><span class="price">${rub(c.price)}</span><span class="mo">от ${rub(pay(c.price*.8,60,15.9))}/мес</span></div></div></article>`).join("")
@@ -428,10 +449,10 @@ const dlg=$("#dlg");
 function open(id){
   const c=CARS.find(x=>x.id===id);let p=c.paint;
   const rows=[["Год выпуска",c.year],["Пробег",km(c.km)],["Двигатель",c.hp+" л.с., "+c.fuel.toLowerCase()],["Коробка",c.box],["Привод",c.drive],["Кузов",BODY[c.type]]];
-  $("#dlgBody").innerHTML=`<div class="l"><div id="dPic">${car(c.type,p)}</div>
+  $("#dlgBody").innerHTML=`${c.photos&&c.photos.length?gallery(c):`<div class="l"><div id="dPic">${car(c.type,p)}</div>
     <div><div style="font-weight:600;margin-bottom:10px">Цвет кузова: <span id="dPn" style="font-weight:400;color:var(--mute)">${PAINT[p][0]}</span></div>
     <div class="sw">${PAINT.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===p}" aria-label="${x[0]}" title="${x[0]}" style="background:${x[1]}"></button>`).join("")}</div>
-    <p class="fine" style="margin-top:12px">${c.km?"Этот автомобиль — в цвете «"+PAINT[c.paint][0].toLowerCase()+"». Другие цвета — для примера: подберём похожую машину под заказ.":"Другие цвета можно заказать — срок поставки уточнит консультант."}</p></div></div>
+    <p class="fine" style="margin-top:12px">${c.km?"Этот автомобиль — в цвете «"+PAINT[c.paint][0].toLowerCase()+"». Другие цвета — для примера: подберём похожую машину под заказ.":"Другие цвета можно заказать — срок поставки уточнит консультант."}</p></div></div>`}
     <div class="r"><span class="tag ${c.km?"":"new"}" style="position:static;justify-self:start">${c.km?"С пробегом":"Новый"}</span>
     <h3 style="font-size:26px;padding-right:44px">${esc(c.make)} ${esc(c.model)}</h3><div class="price" style="font-size:30px">${rub(c.price)}</div>
     <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
@@ -444,6 +465,16 @@ function open(id){
     document.getElementById(g.dataset.go).scrollIntoView()};
   dlg.showModal();
 }
+function gallery(c){const ph=c.photos,al=esc(c.make+" "+c.model);
+  return `<div class="l"><div class="gal"><div class="gs" id="gs" tabindex="0" aria-label="Фотографии">${ph.map((u,i)=>`<img src="${esc(u)}" alt="${al}, фото ${i+1}">`).join("")}</div>
+  ${ph.length>1?`<button class="gb p" data-g="-1" aria-label="Предыдущее фото">‹</button><button class="gb n" data-g="1" aria-label="Следующее фото">›</button>`:""}</div>
+  ${ph.length>1?`<div class="th">${ph.map((u,i)=>`<button data-t="${i}" aria-current="${i===0}" aria-label="Фото ${i+1}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:""}
+  <p class="fine">${ph.length} ${plural(ph.length,"фотография","фотографии","фотографий")} этого автомобиля</p></div>`}
+const gsIdx=()=>{const g=$("#gs");return g?Math.round(g.scrollLeft/g.clientWidth):0};
+const gsGo=i=>{const g=$("#gs");if(!g)return;const n=g.children.length;i=(i+n)%n;g.scrollTo({left:i*g.clientWidth,behavior:"smooth"})};
+$("#dlgBody").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)gsGo(gsIdx()+ +b.dataset.g);const t=e.target.closest("[data-t]");if(t)gsGo(+t.dataset.t)});
+$("#dlgBody").addEventListener("scroll",e=>{if(e.target.id!=="gs")return;const k=gsIdx();document.querySelectorAll(".th button").forEach((x,i)=>x.setAttribute("aria-current",i===k))},true);
+dlg.addEventListener("keydown",e=>{if(!$("#gs"))return;if(e.key==="ArrowRight")gsGo(gsIdx()+1);if(e.key==="ArrowLeft")gsGo(gsIdx()-1)});
 $("#dlgX").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
@@ -462,7 +493,7 @@ const now=new Date(),tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 $("#tdDate").min=ymd(tmr);$("#tdDate").value=ymd(tmr);
 $("#tdTime").innerHTML=Array.from({length:12},(_,i)=>`<option>${pad(9+i)}:00</option>`).join("");
-function tdPic(){const c=CARS.find(x=>x.id===$("#tdModel").value);$("#tdCar").innerHTML=car(c.type,c.paint)}
+function tdPic(){const c=CARS.find(x=>x.id===$("#tdModel").value),has=c.photos&&c.photos.length;$("#tdCar").className=has?"pic ph":"pic";$("#tdCar").innerHTML=has?`<img src="${esc(c.photos[0])}" alt="${esc(c.make+" "+c.model)}">`:car(c.type,c.paint)}
 $("#tdModel").addEventListener("change",tdPic);
 const draft=store.get("draft",{});if(draft.name)$("#tdName").value=draft.name;if(draft.phone)$("#tdPhone").value=draft.phone;
 ["#tdName","#tdPhone"].forEach(s=>$(s).addEventListener("input",()=>store.set("draft",{name:$("#tdName").value,phone:$("#tdPhone").value})));
@@ -479,6 +510,23 @@ $("#tdForm").addEventListener("submit",e=>{e.preventDefault();
 $("#tdAgain").addEventListener("click",()=>$("#tdBox").classList.remove("ok"));
 
 render();calc();tdPic();
+
+/* автопоиск фотографий */
+const probe=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=u});
+let redraw=0;const later=()=>{clearTimeout(redraw);redraw=setTimeout(()=>{render();tdPic()},80)};
+CARS.forEach(async c=>{const found=[];for(let n=1;n<=PHOTO_MAX;n++){const u=`${PHOTO_DIR}${c.id}-${n}.jpg`;if(!(await probe(u)))break;found.push(u)}if(found.length){c.photos=found;later()}});
+
+/* 3D-витрина */
+fetch(HERO_MODEL,{method:"HEAD"}).then(r=>{if(!r.ok)return;
+  const sc=document.createElement("script");sc.type="module";sc.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";document.head.appendChild(sc);
+  const st=$("#heroCar");st.innerHTML=`<model-viewer src="${HERO_MODEL}" alt="3D-модель автомобиля" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" camera-orbit="-35deg 78deg auto" disable-zoom touch-action="pan-y"><div slot="progress-bar"></div><div slot="ar-button"></div></model-viewer>
+   <span class="hint">Покрутите мышью или пальцем</span><div class="mvsw">${PAINT.map((x,i)=>`<button data-mp="${i}" aria-pressed="false" aria-label="${x[0]}" title="${x[0]}" style="background:${x[1]}"></button>`).join("")}</div>`;
+  const mv=st.querySelector("model-viewer");
+  st.querySelector(".mvsw").addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b||!mv.model)return;
+    const hex=PAINT[+b.dataset.mp][1],rgb=[1,3,5].map(i=>(parseInt(hex.substr(i,2),16)/255)**2.2).concat(1);
+    mv.model.materials.filter(m=>/paint|body|кузов|exterior/i.test(m.name)).forEach(m=>m.pbrMetallicRoughness.setBaseColorFactor(rgb));
+    st.querySelectorAll("[data-mp]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+}).catch(()=>{});
 }
 </script>
 </body>
