@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ОБГОН — автосалон</title>
-<meta name="claude:search" content="Сайт автосалона «Обгон» в стиле ризографического зина: машины нарисованы двумя слоями яркой краски — розовой и синей — с намеренным несовпадением. Каталог автомобилей с фильтрами и поиском, карточка машины со сменой цвета, кредитный калькулятор, этапы покупки и запись на тест-драйв. Похоже на напечатанный постер автошоу.">
+<meta name="claude:search" content="Сайт автосалона «Обгон» в стиле ризографического зина: машины нарисованы двумя слоями яркой краски — оранжево-красной и синей — с намеренным несовпадением. Каталог автомобилей с фильтрами и поиском, карточка машины со сменой цвета, кредитный калькулятор, этапы покупки и запись на тест-драйв. Похоже на напечатанный постер автошоу.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: громкий, весёлый, уверенный — как афиша автошоу, но с честными цифрами.
-   IDEA: сайт — это ризографический зин: две краски (флуо-розовая и синяя) печатаются с небольшим сдвигом.
+   IDEA: сайт — это ризографический зин: две краски (сигнальная оранжево-красная и синяя) печатаются с небольшим сдвигом.
    PICTURE: большая машина из двух красочных слоёв с растром; слои расходятся за курсором.
-   COLOUR and TYPE: бумага, флуо-розовый, ризо-синий, жёлтый стикер; Unbounded 900 + Golos Text.
+   COLOUR and TYPE: бумага, оранжево-красный, ризо-синий, жёлтый стикер; Unbounded 900 + Golos Text.
    LAYOUT: гигантское имя на всю ширину, машина «наезжает» на буквы; ниже — каталог-сетка, калькулятор, лента шагов, талон тест-драйва. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f4ee,#16141b);--ink:light-dark(#1d1a22,#f3eee6);--mute:light-dark(#6a6370,#a9a1b0);
---pink:light-dark(#ff48b0,#ff5cbc);--blue:light-dark(#0078bf,#3aa6ff);--yel:light-dark(#ffe14a,#ffd400);
---card:light-dark(#fffdf8,#1f1c26);--line:light-dark(#1d1a2233,#f3eee62b);--blend:light-dark(multiply,screen)}
+--red:light-dark(#ff4f1f,#ff6236);--blue:light-dark(#0078bf,#3aa6ff);--yel:light-dark(#ffe14a,#ffd400);
+--card:light-dark(#fffdf8,#1f1c26);--line:light-dark(#1d1a2233,#f3eee62b);--blend:light-dark(multiply,normal)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#f7f4ee;--ink:#1d1a22;--mute:#6a6370;--pink:#ff48b0;--blue:#0078bf;--yel:#ffe14a;--card:#fffdf8;--line:#1d1a2233;--blend:multiply}}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--blend:screen}}
-:root[data-theme=dark]{--blend:screen}:root[data-theme=light]{--blend:multiply}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f7f4ee;--ink:#1d1a22;--mute:#6a6370;--red:#ff4f1f;--blue:#0078bf;--yel:#ffe14a;--card:#fffdf8;--line:#1d1a2233;--blend:multiply}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--blend:normal}}
+:root[data-theme=dark]{--blend:normal}:root[data-theme=light]{--blend:multiply}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
@@ -35,24 +35,24 @@ a{color:inherit}
 .ink{mix-blend-mode:var(--blend)}
 button,select,input{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--pink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--red)}
 .btn.ghost{background:transparent;color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
 .logo{font:900 22px Unbounded,sans-serif;text-decoration:none;position:relative}
-.logo span{color:var(--pink)}
+.logo span{color:var(--red)}
 nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-right:auto}
 nav .links a{text-decoration:none;font-weight:500;padding:8px 0}
-nav .links a:hover{color:var(--pink)}
+nav .links a:hover{color:var(--red)}
 nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
 /* hero */
 .hero{position:relative;padding-top:clamp(20px,3vw,40px);overflow:hidden}
 .name{position:relative;font:900 clamp(72px,21vw,300px)/.82 Unbounded,sans-serif;letter-spacing:-.04em;text-align:center;user-select:none}
 .name span{display:block}
 .name .b{position:absolute;inset:0;color:var(--blue);transform:translate(var(--mx,6px),var(--my,4px))}
-.name .a{color:var(--pink)}
+.name .a{color:var(--red)}
 .name .a,.name .b{mix-blend-mode:var(--blend)}
 .hero .car{position:relative;margin:clamp(-120px,-9vw,-40px) auto 0;max-width:1000px;aspect-ratio:600/250}
 .hero .car svg{width:100%;height:100%;display:block}
@@ -61,7 +61,7 @@ nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
 .lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:24px}
 .lead p{font-size:clamp(17px,1.6vw,21px);margin:0;max-width:34em}
 .lead .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.marq{border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;font:800 18px Unbounded,sans-serif;padding:12px 0;margin-top:clamp(28px,4vw,48px);background:var(--pink);color:#1d1a22}
+.marq{border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;font:800 18px Unbounded,sans-serif;padding:12px 0;margin-top:clamp(28px,4vw,48px);background:var(--red);color:#1d1a22}
 .marq div{display:inline-block;animation:run 38s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
 /* catalog */
@@ -72,7 +72,7 @@ nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
 .tools .sp{flex:1 1 180px}
 .range{display:flex;align-items:center;gap:10px;font-size:15px}
 .range output{font-weight:700;white-space:nowrap}
-input[type=range]{accent-color:var(--pink);width:150px;height:44px}
+input[type=range]{accent-color:var(--red);width:150px;height:44px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
 .cardc{background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer;position:relative}
 .cardc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--blue)}
@@ -85,7 +85,7 @@ input[type=range]{accent-color:var(--pink);width:150px;height:44px}
 .meta span{white-space:nowrap}
 .fav{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;display:grid;place-items:center}
 .fav svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2}
-.fav[aria-pressed=true] svg{fill:var(--pink);stroke:var(--pink)}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
 .empty{grid-column:1/-1;text-align:center;padding:40px;border:2px dashed var(--line);border-radius:18px}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 /* calc */
@@ -96,7 +96,7 @@ input[type=range]{accent-color:var(--pink);width:150px;height:44px}
 .calc input[type=range]{width:100%;accent-color:var(--yel)}
 .calc select{border-color:#fff;background:transparent;color:#fff;width:100%}
 .calc select option{color:#1d1a22}
-.result{background:var(--yel);color:#1d1a22;border-radius:24px;padding:clamp(22px,3vw,40px);box-shadow:8px 8px 0 var(--pink);transform:rotate(-1.5deg)}
+.result{background:var(--yel);color:#1d1a22;border-radius:24px;padding:clamp(22px,3vw,40px);box-shadow:8px 8px 0 var(--red);transform:rotate(-1.5deg)}
 .result .big{font:900 clamp(40px,6.5vw,84px)/1 Unbounded,sans-serif;white-space:nowrap}
 .result dl{display:grid;grid-template-columns:auto auto;gap:6px 18px;margin:20px 0 0}
 .result dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}
@@ -118,7 +118,7 @@ input[type=range]{accent-color:var(--pink);width:150px;height:44px}
 .ticket .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .ticket .err{color:#d0004f;font-size:14px;min-height:1.2em}
 .done{display:none;text-align:center;padding:20px 0}
-.done .stamp{display:inline-block;border:4px solid var(--pink);color:var(--pink);font:900 26px Unbounded,sans-serif;padding:8px 18px;border-radius:10px;transform:rotate(-8deg);margin-bottom:16px}
+.done .stamp{display:inline-block;border:4px solid var(--red);color:var(--red);font:900 26px Unbounded,sans-serif;padding:8px 18px;border-radius:10px;transform:rotate(-8deg);margin-bottom:16px}
 .ticket.ok form{display:none}.ticket.ok .done{display:block}
 /* contacts */
 .cont .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 56px;align-items:center}
@@ -203,7 +203,7 @@ dialog::backdrop{background:#1d1a22aa;backdrop-filter:blur(3px)}
   <div class="road" id="road"></div>
 </div></section>
 
-<section class="band td" id="drive" style="background:color-mix(in srgb,var(--pink) 16%,var(--bg))"><div class="wrap">
+<section class="band td" id="drive" style="background:color-mix(in srgb,var(--red) 16%,var(--bg))"><div class="wrap">
   <div>
     <h2>Талон на тест-драйв</h2>
     <p style="font-size:18px;max-width:30em">Выберите машину и удобное время. Получите талон, позвоните нам — и к вашему приезду машина будет заправлена и вымыта.</p>
@@ -243,10 +243,10 @@ dialog::backdrop{background:#1d1a22aa;backdrop-filter:blur(3px)}
   <div class="map"><svg viewBox="0 0 640 400" aria-label="Схема проезда">
     <g class="ink" style="fill:none;stroke:var(--blue);stroke-width:14;stroke-linecap:round">
       <path d="M-20 300 C160 260 260 330 420 250 S600 120 680 140"/><path d="M120 -20 L180 420"/><path d="M-20 90 L660 60"/></g>
-    <g class="ink" style="fill:none;stroke:var(--pink);stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round">
+    <g class="ink" style="fill:none;stroke:var(--red);stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round">
       <path d="M150 210 C260 200 300 160 372 150"/></g>
     <g class="ink" style="fill:var(--yel)"><rect x="350" y="96" width="120" height="70" rx="8"/></g>
-    <g transform="translate(400 128)"><circle r="22" style="fill:var(--pink)" class="ink"/><circle r="8" style="fill:var(--bg)"/></g>
+    <g transform="translate(400 128)"><circle r="22" style="fill:var(--red)" class="ink"/><circle r="8" style="fill:var(--bg)"/></g>
     <text x="410" y="190" style="fill:var(--ink);font:700 18px 'Golos Text',sans-serif">ОБГОН</text>
     <text x="16" y="345" style="fill:var(--ink);font:500 15px 'Golos Text',sans-serif">Окружная ул.</text>
     <text x="200" y="40" style="fill:var(--ink);font:500 15px 'Golos Text',sans-serif">Северный пр.</text>
@@ -268,7 +268,7 @@ const SHAPES={
  pickup:{w:[140,460],b:"M30 186 L30 110 L250 110 L262 58 Q268 50 300 50 L400 50 Q430 52 450 98 L540 108 Q568 114 570 140 L570 186 Q568 192 558 192 L507 192 A47 47 0 0 0 413 192 L187 192 A47 47 0 0 0 93 192 L40 192 Q30 192 30 186 Z",g:"M276 102 L284 64 Q288 60 300 60 L352 60 L352 102 Z M366 102 L366 60 L398 60 Q422 62 436 100 Z",d:"M250 110 L250 186 M359 108 L359 186 M34 140 L566 140"}
 };
 const BODY={sedan:"Седан",suv:"Кроссовер",coupe:"Купе",hatch:"Хэтчбек",pickup:"Пикап"};
-const INKS={pink:"var(--pink)",blue:"var(--blue)",yel:"var(--yel)",ink:"var(--ink)"};
+const INKS={pink:"var(--red)",blue:"var(--blue)",yel:"var(--yel)",ink:"var(--ink)"};
 const PAIRS=[["pink","blue"],["blue","pink"],["yel","blue"],["pink","ink"],["yel","pink"],["blue","ink"]];
 let uid=0;
 function car(type,pair,big){
@@ -384,7 +384,7 @@ $("#dlgX").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
 /* steps */
-const ic=(p)=>`<svg viewBox="0 0 48 48"><g class="ink" style="fill:var(--pink)"><circle cx="24" cy="26" r="16"/></g><g class="ink" style="fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="${p}"/></g></svg>`;
+const ic=(p)=>`<svg viewBox="0 0 48 48"><g class="ink" style="fill:var(--red)"><circle cx="24" cy="26" r="16"/></g><g class="ink" style="fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"><path d="${p}"/></g></svg>`;
 const STEPS=[
  ["Выбор","Подберите машину в каталоге или расскажите менеджеру, что нужно: бюджет, кузов, привод.","M8 20 L18 20 M8 28 L30 28 M8 36 L24 36 M34 14 a7 7 0 1 0 0.1 0 M39 19 L44 24"],
  ["Тест-драйв","Проедьте по городу и трассе с менеджером — маршрут около 30 минут.","M24 10 a14 14 0 1 0 0.1 0 M24 24 L32 16 M12 30 L36 30"],
