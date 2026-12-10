@@ -302,6 +302,7 @@ model-viewer{position:absolute;inset:0;width:100%;height:100%;--poster-color:tra
   <a class="logo" href="#top"><i></i>ОБГОН</a>
   <span>Новые автомобили и автомобили с пробегом · Москва, Окружная улица, 14</span>
   <span>© 2026 · Информация на сайте не является публичной офертой</span>
+  <span id="credit3d" hidden style="flex-basis:100%;font-size:13px">3D-модель: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick, по модели Unity Fan (CC0) — лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>; логотипы заменены.</span>
 </div></footer>
 
 <dialog id="dlg"><div style="position:relative"><button class="x" id="dlgX" aria-label="Закрыть">×</button><div class="dlg" id="dlgBody"></div></div></dialog>
@@ -517,9 +518,9 @@ let redraw=0;const later=()=>{clearTimeout(redraw);redraw=setTimeout(()=>{render
 CARS.forEach(async c=>{const found=[];for(let n=1;n<=PHOTO_MAX;n++){const u=`${PHOTO_DIR}${c.id}-${n}.jpg`;if(!(await probe(u)))break;found.push(u)}if(found.length){c.photos=found;later()}});
 
 /* 3D-витрина */
-fetch(HERO_MODEL,{method:"HEAD"}).then(r=>{if(!r.ok)return;
+fetch(HERO_MODEL,{method:"HEAD"}).then(r=>{if(!r.ok)return;$("#credit3d").hidden=false;
   const sc=document.createElement("script");sc.type="module";sc.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";document.head.appendChild(sc);
-  const st=$("#heroCar");st.innerHTML=`<model-viewer src="${HERO_MODEL}" alt="3D-модель автомобиля" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" camera-orbit="-35deg 78deg auto" disable-zoom touch-action="pan-y"><div slot="progress-bar"></div><div slot="ar-button"></div></model-viewer>
+  const st=$("#heroCar");st.innerHTML=`<model-viewer src="${HERO_MODEL}" alt="3D-модель автомобиля" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" camera-orbit="145deg 76deg 80%" field-of-view="24deg" disable-zoom touch-action="pan-y"><div slot="progress-bar"></div><div slot="ar-button"></div></model-viewer>
    <span class="hint">Покрутите мышью или пальцем</span><div class="mvsw">${PAINT.map((x,i)=>`<button data-mp="${i}" aria-pressed="false" aria-label="${x[0]}" title="${x[0]}" style="background:${x[1]}"></button>`).join("")}</div>`;
   const mv=st.querySelector("model-viewer");
   st.querySelector(".mvsw").addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b||!mv.model)return;
